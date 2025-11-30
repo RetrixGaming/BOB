@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "Admin Owner",
+    "email": "owner@gmail.com",
+    "password": "owner@321",
+    "role": "owner"
+  }
+]

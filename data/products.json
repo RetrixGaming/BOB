@@ -1,0 +1,9 @@
+{
+  "id": 1764351698710,
+  "name": "COAT",
+  "description": "COAT",
+  "price": "1000$",
+  "category": ["Men", "New Arrivals"],
+  "image": "data:image/jpeg;base64,....",
+  "createdAt": 1712331231231
+}

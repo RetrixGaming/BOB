@@ -1,0 +1,248 @@
+/* ---------------------------------------------------
+   TAILWIND IMPORTS
+--------------------------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ---------------------------------------------------
+   THEME COLORS
+--------------------------------------------------- */
+:root {
+  --gold: #D4AF37;
+  --wine: #722F37;
+}
+
+
+/* ---------------------------------------------------
+   BASE BODY STYLE
+--------------------------------------------------- */
+@layer base {
+  body {
+    @apply bg-black text-white overflow-x-hidden;
+  }
+}
+
+
+/* ---------------------------------------------------
+   CUSTOM UTILITIES
+--------------------------------------------------- */
+.bg-wine { background-color: var(--wine); }
+.text-gold { color: var(--gold); }
+
+
+/* ---------------------------------------------------
+   GLOBAL SMOOTH SCROLL
+--------------------------------------------------- */
+html { scroll-behavior: smooth; }
+
+
+/* ---------------------------------------------------
+   PREMIUM ANIMATIONS
+--------------------------------------------------- */
+
+/* Fade Up */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp { animation: fadeUp 1.2s ease-out forwards; }
+
+/* Slow Fade */
+@keyframes fadeInSlow {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInSlow { animation: fadeInSlow 1.8s ease-out forwards; }
+
+/* Header Float (hover lift) */
+@keyframes headerFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+.animate-headerFloat:hover {
+  animation: headerFloat 1.2s ease-in-out infinite;
+}
+
+/* Gold Glow */
+.hover-gold-glow:hover {
+  text-shadow: 0 0 10px rgba(212,175,55,0.6);
+  color: var(--gold);
+}
+
+
+/* ---------------------------------------------------
+   MEGA MENU ANIMATIONS
+--------------------------------------------------- */
+
+/* Fade */
+@keyframes megaFade {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-megaFade { animation: megaFade .35s ease-out forwards; }
+
+/* Slide */
+@keyframes megaSlide {
+  0% { opacity: 0; transform: translateX(-10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.animate-megaSlide { animation: megaSlide .45s ease-out forwards; }
+
+/* Sub Fade Up */
+@keyframes subFadeUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-subFadeUp { animation: subFadeUp .35s ease-out forwards; }
+
+
+/* ---------------------------------------------------
+   WISHLIST ANIMATION
+--------------------------------------------------- */
+@keyframes heartPop {
+  0%   { transform: scale(0.6); opacity: 0.4; }
+  70%  { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.wishlist-pop { animation: heartPop .4s ease-out; }
+
+
+/* ---------------------------------------------------
+   LUXURY TABS
+--------------------------------------------------- */
+.lux-tabs {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.lux-tab {
+  position: relative;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  color: #ffffffc7;
+  cursor: pointer;
+  transition: color .4s ease;
+}
+
+.lux-tab:hover { color: var(--gold); }
+
+.lux-tab-active { color: var(--gold); }
+
+.lux-tab-active::after,
+.lux-tab:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 8px;
+  animation: underlineSlide .4s ease forwards;
+}
+
+@keyframes underlineSlide {
+  from { width: 0; opacity: 0; }
+  to   { width: 100%; opacity: 1; }
+}
+
+
+/* ---------------------------------------------------
+   SCROLL REVEAL
+--------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 700ms cubic-bezier(.2,.8,.2,1);
+}
+.reveal-on-scroll.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------
+   SMOOTH DROPDOWN FADE
+--------------------------------------------------- */
+@keyframes fadeSmooth {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeSmooth { animation: fadeSmooth .35s ease-out; }
+
+
+/* ---------------------------------------------------
+   ICON POP (HEADER ICONS)
+--------------------------------------------------- */
+@keyframes iconPop {
+  0%   { transform: scale(.85); opacity: .6; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.icon-animate:hover { animation: iconPop .35s ease-out; }
+
+
+/* ---------------------------------------------------
+   DRAWERS & GLASS EFFECTS
+--------------------------------------------------- */
+
+/* Right drawer slide */
+@keyframes drawerSlideRight {
+  0% { transform: translateX(40px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.animate-drawer-right { animation: drawerSlideRight .32s ease-out; }
+
+/* Top search dropdown slide */
+@keyframes drawerSlideDown {
+  0% { transform: translateY(-40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-drawer-down { animation: drawerSlideDown .32s ease-out; }
+
+/* Glass morphism drawer panel */
+.glass-drawer {
+  background: rgba(0,0,0,0.50);
+  backdrop-filter: blur(14px);
+  border-left: 1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 0 40px rgba(212,175,55,0.12),
+    inset 0 0 40px rgba(255,255,255,0.04);
+}
+
+
+/* ---------------------------------------------------
+   SEARCH SHIMMER EFFECT
+--------------------------------------------------- */
+.search-shimmer {
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.10),
+    rgba(255,255,255,0.03)
+  );
+  background-size: 200% 200%;
+  animation: shimmerMove 4s ease infinite;
+}
+
+@keyframes shimmerMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* ---------------------------------------------------
+   MOBILE DRAWER SUPPORT
+--------------------------------------------------- */
+@media (max-width: 640px) {
+  .drawer-full-sm {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
